@@ -1,0 +1,134 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "onlineStatus": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        "lastActive": { ".validate": "!newData.exists() || newData.isNumber()" },
+        "displayName": { ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 80)" },
+        "tag": { ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 20)" },
+        "$other": { ".validate": true }
+      }
+    },
+
+    "usuarios": {
+      ".read": "auth != null",
+      "$uid": {
+        ".read": "auth != null",
+        ".write": "auth != null && (auth.uid === $uid || root.child('usuarios').child(auth.uid).child('role').val() === 'admin' || root.child('usuarios').child(auth.uid).child('tag').val() === 'admin')",
+        "displayName": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40" },
+        "email": { ".validate": "!newData.exists() || (newData.isString() && newData.val().contains('@') && newData.val().length <= 120)" },
+        "tag": { ".validate": "newData.isString() && (newData.val() === 'visitante' || newData.val() === 'aguias' || newData.val() === 'lider' || newData.val() === 'admin' || newData.val() === 'gerente')" },
+        "role": { ".validate": "newData.isString() && (newData.val() === 'user' || newData.val() === 'lider' || newData.val() === 'admin' || newData.val() === 'gerente')" },
+        "lastActive": { ".validate": "!newData.exists() || newData.isNumber()" },
+        "photoURL": { ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 500)" },
+        "organizacaoId": { ".validate": "!newData.exists() || newData.val() === null || (newData.isString() && newData.val().length <= 80)" },
+        "organizacaoNome": { ".validate": "!newData.exists() || newData.val() === null || (newData.isString() && newData.val().length <= 120)" },
+        "responsabilidade": { ".validate": "!newData.exists() || newData.val() === null || (newData.isString() && newData.val().length <= 120)" },
+        "gameName": { ".validate": "!newData.exists() || newData.val() === null || (newData.isString() && newData.val().length <= 80)" },
+        "gameId": { ".validate": "!newData.exists() || newData.val() === null || (newData.isString() && newData.val().length <= 20)" },
+        "gameNumber": { ".validate": "!newData.exists() || newData.val() === null || (newData.isString() && newData.val().length <= 30)" },
+        "hierarchyRoleId": { ".validate": "!newData.exists() || newData.val() === null || (newData.isString() && newData.val().length <= 80)" },
+        "hierarchyRoleTitle": { ".validate": "!newData.exists() || newData.val() === null || (newData.isString() && newData.val().length <= 120)" },
+        "themeSettings": {
+          "accent": { ".validate": "!newData.exists() || (newData.isString() && newData.val().length === 7)" },
+          "background": { ".validate": "!newData.exists() || (newData.isString() && newData.val().length === 7)" },
+          "text": { ".validate": "!newData.exists() || (newData.isString() && newData.val().length === 7)" },
+          "$other": { ".validate": false }
+        },
+        "permissoes": { "$perm": { ".validate": "newData.isBoolean()" } },
+        "$other": { ".validate": true }
+      }
+    },
+
+    "organizacoesSistema": {
+      ".read": "auth != null",
+      ".write": "auth != null && (root.child('usuarios').child(auth.uid).child('role').val() === 'admin' || root.child('usuarios').child(auth.uid).child('tag').val() === 'admin' || root.child('usuarios').child(auth.uid).child('role').val() === 'lider' || root.child('usuarios').child(auth.uid).child('tag').val() === 'lider')",
+      "$orgId": { "$other": { ".validate": true } }
+    },
+
+    "organizacaoHierarquia": {
+      ".read": "auth != null",
+      "$orgId": {
+        ".read": "auth != null",
+        ".write": "auth != null && (root.child('usuarios').child(auth.uid).child('role').val() === 'admin' || root.child('usuarios').child(auth.uid).child('tag').val() === 'admin' || (root.child('usuarios').child(auth.uid).child('organizacaoId').val() === $orgId && (root.child('usuarios').child(auth.uid).child('role').val() === 'lider' || root.child('usuarios').child(auth.uid).child('tag').val() === 'lider')))",
+        "$rowId": { "$other": { ".validate": true } }
+      }
+    },
+
+    "organizacoes": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+      "$org": { "$other": { ".validate": true } }
+    },
+
+    "metas": {
+      ".read": "auth != null",
+      ".write": "auth != null && (root.child('usuarios').child(auth.uid).child('role').val() === 'admin' || root.child('usuarios').child(auth.uid).child('tag').val() === 'admin' || root.child('usuarios').child(auth.uid).child('role').val() === 'lider' || root.child('usuarios').child(auth.uid).child('tag').val() === 'lider')",
+      "$metaId": { "$other": { ".validate": true } }
+    },
+
+    "metaProgress": {
+      ".read": "auth != null",
+      "$metaId": {
+        ".read": "auth != null",
+        "$uid": {
+          ".read": "auth != null",
+          ".write": "auth != null && (auth.uid === $uid || root.child('usuarios').child(auth.uid).child('role').val() === 'admin' || root.child('usuarios').child(auth.uid).child('tag').val() === 'admin' || root.child('usuarios').child(auth.uid).child('role').val() === 'lider' || root.child('usuarios').child(auth.uid).child('tag').val() === 'lider')",
+          "$other": { ".validate": true }
+        }
+      }
+    },
+
+    "vendas": {
+      ".indexOn": ["registradoPorId", "organizacao"],
+      ".read": "auth != null",
+      "$id": {
+        ".write": "auth != null",
+        "$other": { ".validate": true }
+      }
+    },
+
+    "dossies": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+      "$org": {
+        ".indexOn": ["nome"],
+        "$id": { "$other": { ".validate": true } }
+      }
+    },
+
+    "adminLogs": {
+      ".read": "auth != null && (root.child('usuarios').child(auth.uid).child('role').val() === 'admin' || root.child('usuarios').child(auth.uid).child('tag').val() === 'admin')",
+      "$id": {
+        ".write": "auth != null && (root.child('usuarios').child(auth.uid).child('role').val() === 'admin' || root.child('usuarios').child(auth.uid).child('tag').val() === 'admin')"
+      }
+    },
+
+    "passwordResetRequests": {
+      ".read": "auth != null && (root.child('usuarios').child(auth.uid).child('role').val() === 'admin' || root.child('usuarios').child(auth.uid).child('tag').val() === 'admin')",
+      "$id": { ".write": "auth != null" }
+    },
+
+    "config": {
+      ".read": "auth != null",
+      ".write": "auth != null && (root.child('usuarios').child(auth.uid).child('role').val() === 'admin' || root.child('usuarios').child(auth.uid).child('tag').val() === 'admin')"
+    },
+
+    "configuracoesGlobais": {
+      ".read": "auth != null",
+      ".write": "auth != null && (root.child('usuarios').child(auth.uid).child('role').val() === 'admin' || root.child('usuarios').child(auth.uid).child('tag').val() === 'admin')"
+    },
+
+    "adminSandbox": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid && (root.child('usuarios').child(auth.uid).child('role').val() === 'admin' || root.child('usuarios').child(auth.uid).child('tag').val() === 'admin')",
+        ".write": "auth != null && auth.uid === $uid && (root.child('usuarios').child(auth.uid).child('role').val() === 'admin' || root.child('usuarios').child(auth.uid).child('tag').val() === 'admin')",
+        "$other": { ".validate": true }
+      }
+    }
+  }
+}

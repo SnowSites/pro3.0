@@ -1,0 +1,521 @@
+
+.dossier-org-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--cor-principal);
+    margin: 20px 0 5px 0;
+    padding-bottom: 5px;
+    border-bottom: 2px solid var(--cor-borda);
+    /* --- MUDANÇA: COMPACTAR TÍTULO DE BUSCA --- */
+    font-size: 16px;
+    margin-top: 5px; 
+    margin-bottom: 10px; 
+    border-bottom: none; 
+    padding-bottom: 0;
+    /* --- FIM DA MUDANÇA --- */
+}
+
+/* Grid de Pessoas (Estilo antigo, renomeado) */
+.dossier-entry-card {
+    background: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: 10px;
+    padding: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+    text-align: center;
+    font-size: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+    /* --- MUDANÇA: HIERARQUIA --- */
+    cursor: grab;
+}
+.dossier-entry-card:active {
+    cursor: grabbing;
+}
+/* --- FIM DA MUDANÇA --- */
+
+.dossier-entry-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.dossier-entry-card h4 { /* Nome */
+    margin: 5px 0 0 0;
+    font-size: 17px;
+    color: var(--cor-principal);
+    font-weight: 700;
+    word-wrap: break-word;
+}
+.dossier-entry-card p {
+    margin: 0;
+    line-height: 1.4;
+    word-wrap: break-word;
+}
+.dossier-entry-card .dossier-foto {
+    width: 100%;
+    height: 180px; 
+    object-fit: cover; 
+    border-radius: 8px;
+    background-color: var(--cor-btn-secundario); 
+    color: var(--cor-btn-secundario-texto);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-style: italic;
+    font-size: 13px;
+    overflow: hidden; 
+}
+.dossier-entry-card .dossier-foto img {
+     width: 100%;
+     height: 100%;
+     object-fit: cover; 
+}
+.dossier-entry-card .dossier-actions {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+}
+.dossier-entry-card .dossier-actions button {
+    font-size: 12px;
+    padding: 5px 10px;
+}
+
+.modal-overlay {
+    display: none; position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    z-index: 10010;
+}
+.modal-content {
+    display: none; position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10011; width: 90%; max-width: 500px;
+    max-height: 85vh; overflow-y: auto;
+}
+.modal-content input[type=text] {
+    width: 100%; box-sizing: border-box; 
+}
+.modal-content label {
+    margin-top: 10px;
+}
+
+/* --- MUDANÇA: HIERARQUIA (Estilo "Fantasma") --- */
+.sortable-ghost {
+    opacity: 0.4;
+    background: var(--cor-btn-secundario);
+}
+/* --- FIM DA MUDANÇA --- */
+
+
+
+/* --- Hierarquia visual nova --- */
+.hierarchy-org-banner {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 18px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 22px;
+  margin-bottom: 18px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--cor-card) 84%, white 16%), rgba(255,255,255,0.02));
+  box-shadow: 0 14px 34px rgba(0,0,0,0.20);
+}
+.hierarchy-org-banner-media img,
+.hierarchy-org-fallback {
+  width: 92px;
+  height: 92px;
+  border-radius: 20px;
+  object-fit: cover;
+  border: 1px solid var(--cor-borda);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 28px;
+  background: color-mix(in srgb, var(--cor-card) 72%, white 28%);
+}
+.hierarchy-org-kicker { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; opacity: .72; }
+.hierarchy-org-banner h3 { margin: 4px 0 6px; font-size: 26px; }
+.hierarchy-org-banner p { margin: 0; opacity: .8; }
+
+.hierarchy-row {
+  border: 1px solid var(--cor-borda);
+  border-radius: 24px;
+  padding: 18px;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.02));
+  box-shadow: 0 14px 32px rgba(0,0,0,0.14);
+}
+.hierarchy-order {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 800;
+  background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04));
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.hierarchy-card-shell {
+  display: grid;
+  gap: 14px;
+}
+.hierarchy-card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: flex-start;
+}
+.hierarchy-role-copy h4 {
+  margin: 0;
+  font-size: 20px;
+}
+.hierarchy-role-copy p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  opacity: .78;
+}
+.hierarchy-edit-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 96px;
+  gap: 12px;
+  align-items: end;
+}
+.hierarchy-role-block {
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  background: rgba(255,255,255,0.02);
+  padding: 14px;
+}
+.hierarchy-role-section-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  opacity: .7;
+  margin-bottom: 10px;
+}
+.hierarchy-member-list,
+.hierarchy-candidate-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.hierarchy-member-card,
+.hierarchy-candidate-card {
+  border: 1px solid var(--cor-borda);
+  border-radius: 18px;
+  padding: 14px;
+  background: rgba(255,255,255,0.035);
+  min-width: 0;
+}
+.hierarchy-member-top,
+.hierarchy-candidate-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: flex-start;
+  margin-bottom: 6px;
+}
+.hierarchy-member-meta,
+.hierarchy-candidate-meta {
+  font-size: 12px;
+  opacity: .78;
+  margin-top: 3px;
+}
+.hierarchy-member-responsibility,
+.hierarchy-candidate-responsibility {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.hierarchy-member-responsibility.is-empty,
+.hierarchy-candidate-responsibility.is-empty {
+  opacity: .7;
+  font-weight: 500;
+}
+.hierarchy-candidate-actions,
+.hierarchy-member-actions {
+  margin-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+}
+.hierarchy-candidate-empty {
+  border: 1px dashed var(--cor-borda);
+  border-radius: 16px;
+  padding: 14px;
+  text-align: center;
+  opacity: .74;
+  background: rgba(255,255,255,0.015);
+}
+.hierarchy-row-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  align-items: center;
+}
+.hierarchy-order-input {
+  width: 96px !important;
+}
+@media (max-width: 980px) {
+  .hierarchy-edit-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 860px) {
+  .hierarchy-row { grid-template-columns: 1fr; }
+  .hierarchy-order { width: 52px; height: 52px; }
+  .hierarchy-org-banner { grid-template-columns: 72px 1fr; }
+  .hierarchy-org-banner-media img, .hierarchy-org-fallback { width:72px; height:72px; }
+  .hierarchy-card-head {
+    flex-direction: column;
+  }
+}
+
+.hierarchy-create-org {
+  border: 1px solid var(--cor-borda);
+  border-radius: 18px;
+  padding: 14px;
+  margin-bottom: 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.02));
+}
+.hierarchy-create-org h4 { margin: 0 0 8px; }
+.hierarchy-create-org input { margin-bottom: 10px; }
+.hierarchy-row.is-editable { cursor: grab; }
+.hierarchy-row.is-editable.is-dragging { opacity: .5; }
+.hierarchy-edit-grid.modern { grid-template-columns: 1.2fr 1.2fr .9fr; }
+.hierarchy-edit-grid .admin-inline-field.wide { min-width: 0; }
+.hierarchy-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.03);
+}
+.hierarchy-switch input { width: 18px; height: 18px; margin: 0; }
+.hierarchy-role-title-line { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.hierarchy-permission-badge {
+  display:inline-flex; align-items:center; gap:6px;
+  border-radius:999px; padding:6px 10px; font-size:12px; font-weight:700;
+  border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.05);
+}
+.hierarchy-permission-badge.can-complete {
+  background: color-mix(in srgb, var(--cor-sucesso, #16a34a) 18%, transparent);
+  border-color: color-mix(in srgb, var(--cor-sucesso, #16a34a) 40%, rgba(255,255,255,0.08));
+}
+.hierarchy-role-block.add-panel { background: rgba(255,255,255,0.018); }
+.hierarchy-member-card[data-user-card], .hierarchy-candidate-card[data-user-card] {
+  box-shadow: 0 10px 22px rgba(0,0,0,0.14);
+}
+@media (max-width: 980px) {
+  .hierarchy-edit-grid.modern { grid-template-columns: 1fr; }
+}
+
+/* --- Hierarquia redesign premium --- */
+.hierarchy-shell {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.hierarchy-side-panel,
+.hierarchy-main-panel {
+  min-width: 0;
+}
+.hierarchy-side-panel {
+  position: sticky;
+  top: 92px;
+  display: grid;
+  gap: 14px;
+}
+.hierarchy-create-org {
+  border-radius: 24px;
+  padding: 18px;
+  background: linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.025));
+  box-shadow: 0 18px 40px rgba(0,0,0,0.16);
+}
+.hierarchy-create-org h4 { font-size: 18px; }
+.hierarchy-create-org input {
+  border-radius: 14px;
+  min-height: 46px;
+}
+.hierarchy-toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: flex-end;
+  margin-bottom: 14px;
+}
+.hierarchy-org-banner--premium {
+  grid-template-columns: 110px minmax(0, 1fr);
+  border-radius: 28px;
+  padding: 20px;
+  background:
+    radial-gradient(circle at top right, color-mix(in srgb, var(--hier-org-color, var(--cor-principal)) 18%, transparent), transparent 36%),
+    linear-gradient(160deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+}
+.hierarchy-org-copy { min-width: 0; }
+.hierarchy-stat-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.hierarchy-stat-pill {
+  min-width: 120px;
+  border-radius: 999px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255,255,255,0.09);
+  background: rgba(255,255,255,0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.hierarchy-stat-pill strong { font-size: 18px; }
+.hierarchy-stat-pill span { font-size: 11px; opacity: .78; text-transform: uppercase; letter-spacing: .08em; }
+.hierarchy-board {
+  display: grid;
+  gap: 16px;
+}
+.hierarchy-role-card {
+  border-radius: 28px;
+  padding: 20px;
+  grid-template-columns: 72px minmax(0, 1fr);
+  background:
+    radial-gradient(circle at top right, rgba(255,255,255,0.06), transparent 28%),
+    linear-gradient(180deg, rgba(255,255,255,0.055), rgba(255,255,255,0.02));
+}
+.hierarchy-role-card.is-focused {
+  border-color: color-mix(in srgb, var(--cor-principal) 52%, rgba(255,255,255,0.1));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--cor-principal) 25%, transparent), 0 18px 42px rgba(0,0,0,0.2);
+}
+.hierarchy-role-topline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.hierarchy-micro-label {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 6px 10px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  opacity: .82;
+}
+.hierarchy-edit-grid.modern.premium {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.35fr) minmax(180px, .7fr);
+}
+.premium-field {
+  padding: 12px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.04);
+}
+.hierarchy-input {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  min-height: 40px;
+  padding: 0 !important;
+}
+.hierarchy-input:focus { outline: none; }
+.modern-actions {
+  align-self: flex-start;
+  flex-wrap: wrap;
+}
+.hierarchy-role-block--members {
+  border-radius: 22px;
+  padding: 16px;
+  background: rgba(255,255,255,0.03);
+}
+.hierarchy-member-list {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.hierarchy-member-card,
+.hierarchy-candidate-card {
+  border-radius: 20px;
+  padding: 16px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.055), rgba(255,255,255,0.025));
+}
+.hierarchy-assignment-studio {
+  margin-top: 18px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 28px;
+  padding: 18px;
+  background:
+    radial-gradient(circle at top left, rgba(255,255,255,0.06), transparent 32%),
+    linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.025));
+  box-shadow: 0 18px 44px rgba(0,0,0,0.18);
+}
+.hierarchy-assignment-copy h4 {
+  margin: 6px 0 6px;
+  font-size: 22px;
+}
+.hierarchy-assignment-copy p {
+  margin: 0 0 14px;
+  opacity: .8;
+}
+.hierarchy-candidate-grid.studio-grid {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+.hierarchy-candidate-card {
+  position: relative;
+  overflow: hidden;
+}
+.hierarchy-candidate-card::before,
+.hierarchy-member-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.06), transparent 40%);
+  pointer-events: none;
+}
+.hierarchy-row-actions .hierarchy-focus-btn {
+  min-width: 140px;
+}
+@media (max-width: 1100px) {
+  .hierarchy-shell { grid-template-columns: 1fr; }
+  .hierarchy-side-panel { position: static; }
+}
+@media (max-width: 860px) {
+  .hierarchy-org-banner--premium,
+  .hierarchy-role-card { grid-template-columns: 1fr; }
+  .hierarchy-order { width: 56px; height: 56px; }
+  .hierarchy-edit-grid.modern.premium { grid-template-columns: 1fr; }
+  .hierarchy-toolbar { flex-direction: column; align-items: stretch; }
+  .hierarchy-stat-pill { min-width: 0; flex: 1 1 140px; }
+}
+
+
+/* ===== redesign hierarchy dossier-like ===== */
+.auth-extra-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.hierarchy-shell{grid-template-columns:300px minmax(0,1fr);gap:20px}
+.hierarchy-side-panel,.hierarchy-main-panel{background:rgba(12,12,16,.75);border:1px solid rgba(255,255,255,.08);box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.hierarchy-create-org{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08)}
+.hierarchy-board{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.hierarchy-role-card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.02));border-radius:22px;border:1px solid rgba(255,255,255,.08);padding:18px;box-shadow:0 16px 36px rgba(0,0,0,.22)}
+.hierarchy-role-card.is-focused{border-color:rgba(255,255,255,.26);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 18px 40px rgba(0,0,0,.28)}
+.hierarchy-role-topline{align-items:flex-start}
+.hierarchy-role-topline .hierarchy-order{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08)}
+.hierarchy-member-card,.hierarchy-candidate-card{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:14px}
+.hierarchy-member-card:hover,.hierarchy-candidate-card:hover{transform:translateY(-2px);background:rgba(255,255,255,.05)}
+.hierarchy-assignment-studio{position:sticky;top:90px}
+.meta-header-actions-note:empty{display:none}
+@media (max-width: 760px){.auth-extra-grid{grid-template-columns:1fr}.hierarchy-assignment-studio{position:static}}
